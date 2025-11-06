@@ -1,0 +1,301 @@
+@import "tailwindcss";
+
+
+@import "tailwindcss";
+/* -------------------------------
+   CSS Variables for Theming
+---------------------------------*/
+:root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-tertiary: #f1f5f9;
+  
+    --text-primary: #2c1a1a;   /* main text (black) */
+    --text-secondary: #4a5568; /* secondary text (gray) */
+    --text-muted: #718096;     /* muted text */
+  
+    --border-color: #e2e8f0;
+    --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.dark {
+    --bg-primary: #1a202c;
+    --bg-secondary: #2d3748;
+    --bg-tertiary: #4a5568;
+
+    --text-primary: #ffffff;   /* white text */
+    --text-secondary: #e2e8f0; /* lighter gray */
+    --text-muted: #cbd5e0;     /* muted gray */
+
+    --border-color: #4a5568;
+    --shadow: 0 1px 3px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* -------------------------------
+   Custom Utility Classes
+---------------------------------*/
+.bg-theme-primary { 
+    background-color: var(--bg-primary); 
+}
+.bg-theme-secondary { 
+    background-color: var(--bg-secondary); 
+}
+.bg-theme-tertiary { 
+    background-color: var(--bg-tertiary); 
+}
+
+.text-theme-primary { 
+    color: var(--text-primary); 
+}
+.text-theme-secondary { 
+    color: var(--text-secondary); 
+}
+.text-theme-muted { 
+    color: var(--text-muted); 
+}
+
+.border-theme { 
+    border-color: var(--border-color); 
+}
+.shadow-theme { 
+    box-shadow: var(--shadow); 
+}
+
+/* -------------------------------
+   Base Body Styles
+---------------------------------*/
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                 sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* -------------------------------
+   Comprehensive Dark Mode Text Fixes
+---------------------------------*/
+/* Override all common text color classes */
+.dark .text-black,
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700,
+.dark .text-gray-600,
+.dark .text-gray-500,
+.dark .text-gray-400 {
+    color: var(--text-primary) !important;
+}
+
+.dark .text-gray-300,
+.dark .text-gray-200,
+.dark .text-gray-100,
+.dark .text-gray-50 {
+    color: var(--text-secondary) !important;
+}
+
+/* Ensure all text elements are visible in dark mode */
+.dark p,
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark h5,
+.dark h6,
+.dark span,
+.dark div,
+.dark label,
+.dark li,
+.dark td,
+.dark th,
+.dark a {
+    color: var(--text-primary) !important;
+}
+
+/* Special cases for links */
+.dark a:not([class*="text-"]):not([class*="bg-"]) {
+    color: #60a5fa !important; /* light blue for links */
+}
+
+.dark a:hover:not([class*="text-"]):not([class*="bg-"]) {
+    color: #93c5fd !important; /* lighter blue on hover */
+}
+
+/* -------------------------------
+   Tailwind Class Overrides
+---------------------------------*/
+.bg-white { background-color: var(--bg-primary) !important; }
+.bg-gray-50 { background-color: var(--bg-secondary) !important; }
+.bg-gray-100 { background-color: var(--bg-tertiary) !important; }
+
+.text-black { color: var(--text-primary) !important; }
+.text-gray-800 { color: var(--text-primary) !important; }
+.text-gray-600 { color: var(--text-secondary) !important; }
+.text-gray-500 { color: var(--text-muted) !important; }
+
+.border-gray-200 { border-color: var(--border-color) !important; }
+
+/* Dark mode background overrides */
+.dark .bg-white  ,
+.dark .bg-gray-50,
+.dark .bg-gray-100 {
+    background-color: var(--bg-primary) !important;
+}
+
+.dark .bg-gray-200,
+.dark .bg-gray-300 {
+    background-color: var(--bg-secondary) !important;
+}
+
+/* Force all text to be visible - last resort */
+.dark * {
+    color: var(--text-primary) !important;
+}
+
+/* But preserve specific colored elements that should stay colored */
+/* .dark [class*="text-blue"], */
+.dark [class*="text-red"],
+.dark [class*="text-green"],
+.dark [class*="text-yellow"],
+.dark [class*="text-purple"],
+.dark [class*="text-pink"],
+.dark [class*="text-indigo"] {
+    color: revert !important;
+}
+
+/* Preserve button colors */
+.dark button[class*="bg-blue"],
+.dark button[class*="bg-red"],
+.dark button[class*="bg-green"],
+.dark .btn-primary,
+.dark .btn-secondary {
+    color: revert !important;
+}
+
+/* -------------------------------
+   Form Elements
+---------------------------------*/
+.dark input,
+.dark textarea,
+.dark select {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+    color: var(--text-muted) !important;
+}
+
+/* -------------------------------
+   Scrollbar Styling
+---------------------------------*/
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+.dark ::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--text-secondary);
+    border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb {
+    background: var(--text-secondary);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-primary);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-primary);
+}
+
+/* -------------------------------
+   Custom Classes for Components
+---------------------------------*/
+.card {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+}
+
+.btn-primary {
+    background-color: #3b82f6;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #2563eb;
+}
+
+.dark .btn-primary {
+    background-color: #2563eb;
+}
+
+.dark .btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-secondary {
+    background-color: #e5e7eb;
+    color: #374151;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: #d1d5db;
+}
+
+.dark .btn-secondary {
+    background-color: #374151;
+    color: #e5e7eb;
+}
+
+.dark .btn-secondary:hover {
+    background-color: #4b5563;
+}
+
+.input-field {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.input-field:focus {
+    outline: none;
+    ring: 2px solid #3b82f6;
+    border-color: transparent;
+}
+
+/* -------------------------------
+   Smooth Scroll & Focus
+---------------------------------*/
+html {
+    scroll-behavior: smooth;
+    color-scheme: light dark;
+}
+
+
+
+/* Smooth transitions for all elements */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
